@@ -1,8 +1,1 @@
-<ul>
-  <li>Reserved-Keywords
-    <ul>
-      <li>const</li>
-      <li>var</li>
-    </ul>
-</li>
-</ul>
+[Reserved Keywords](https://github.com/jroseberry64/PLASM-Compiler/wiki/Reserved-Keywords)
