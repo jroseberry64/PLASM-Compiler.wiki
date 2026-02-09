@@ -1,1 +1,0 @@
-[Reserved Keywords](https://github.com/jroseberry64/PLASM-Compiler/wiki/Reserved-Keywords)
