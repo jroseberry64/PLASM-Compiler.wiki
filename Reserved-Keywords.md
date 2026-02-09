@@ -1,75 +1,126 @@
+<a name="subject-to-change"></a>
+***Note:*** *Any of the following sections marked with \* are subject to updates as features are added to the
+compiler*
+
 (Mostly) Self-explanatory list of reserved keywords in ***PLASM***:
 
-# `const`
+## `const`
 
-# `var`
+There are three types of constants:
 
-# `data`
+* Global Constants
+* Local Constants
+* External/`.asm` Constants
 
-# `enum`
+Currently, constants cannot be an `array` or `pointer` type[*](#subject-to-change)
 
-# `call`
+**Global and Local Constant Declaration:**<br/>
+All global and local constant declarations are immediately initialized with a value
 
-# `procedure`
+```
+{ Declaring a single constant }
+const myConst = 1;
 
-# `begin`
+{ Declaring multiple constants }
+const
+  const1 = 1,     { numerical constant }
+  const2 = $01,   { Hexadecimal/Zero Page Addr constant }
+  const3 = $1FFF  { Hexadecimal Address constant }
+  ;               { Constant declaration must end with ';' }
+```
 
-# `end`
+The compiler adds all global/local constants to a separate `.inc` file so they can be included in other
+`.asm` files as needed
 
-# `if`
+**External/`.asm` Constant Declaration:**
+External/`.asm` constants are never initialized with a value
 
-# `then`
+```
+{ Declaring a single external constant }
+extern const myConst;
 
-# `else`
+{ Declaring multiple external constants }
 
-# `while`
+{ Method 1 }
+extern const myConst;
+extern const myOtherConst;
 
-# `do`
+{ Method 2 }
+extern const myConst, myOtherConst;
+```
 
-# `repeat`
+***Note:*** *The compiler assumes any provided external identifier already exists somewhere. The target assembler
+is responsible for verifying the constant variable's existence*
 
-# `until`
+## `var`
 
-# `inc`
+## `data`
 
-# `dec`
+## `enum`
 
-# `rol`
+## `call`
 
-# `ror`
+## `procedure`
 
-# `shl`
+## `begin`
 
-# `shr`
+## `end`
 
-# `add16`
+## `if`
 
-# `sub16`
+## `then`
 
-# `cmp16`
+## `else`
 
-# `and16`
+## `while`
 
-# `or16`
+## `do`
 
-# `eor16`
+## `repeat`
 
-# `mem`
+## `until`
 
-# `asm`
+## `inc`
 
-# `extern`
+## `dec`
 
-# `in`
+## `rol`
 
-# `ROM`
+## `ror`
 
-# `break`
+## `shl`
 
-# `exit`
+## `shr`
 
-# `u8`
+## `add16`
 
-# `u16`
+## `sub16`
 
-# `char`
+## `cmp16`
+
+## `and16`
+
+## `or16`
+
+## `eor16`
+
+## `mem`
+
+## `asm`
+
+## `extern`
+
+## `in`
+
+## `ROM`
+
+## `break`
+
+## `exit`
+
+## `u8`
+
+## `u16`
+
+## `char`
+
